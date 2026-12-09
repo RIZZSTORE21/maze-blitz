@@ -1,6 +1,9 @@
 import sys
 import os
 
+# Translate table built once at import: '#' -> 0, '.', 'S', 'E' -> 1 (open).
+_TAB = bytes.maketrans(b"#SE.", b"\x00\x01\x01\x01")
+
 
 def solve(data):
     # Fast token parse: data.split() is C-speed. Tokens are T, then per maze
@@ -13,8 +16,7 @@ def solve(data):
     out = []
     append_out = out.append
 
-    # translate table: '#' -> 0, '.', 'S', 'E' -> 1 (open)
-    tab = bytes.maketrans(b"#SE.", b"\x00\x01\x01\x01")
+    tab = _TAB
 
     for _ in range(t):
         r = int(toks[pos]); c = int(toks[pos + 1]); pos += 2
@@ -155,7 +157,7 @@ def main():
     in_path = None
     out_path = None
     try:
-        names = os.listdir("/input")
+        names = sorted(os.listdir("/input"))
         for name in names:
             if name.endswith(".in"):
                 in_path = "/input/" + name
